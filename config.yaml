@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------------------
+# Central configuration for the ABSA synthetic-data project.
+# Every script reads its model settings from here; CLI flags take precedence.
+# ---------------------------------------------------------------------------
+
+seed: 42
+
+paths:
+  processed_dir: data/processed
+  results_dir: results
+
+# LLM #1 -- article generator (API path: src/generation/generate.py)
+generation:
+  model: gpt-6-luna            # current OpenAI model (no shutdown date announced)
+  reasoning_effort: none       # writing task; "none" also allows temperature
+  temperature: 0.8             # higher -> more diverse articles
+  max_completion_tokens: 4000
+  train_size: 5000
+  val_size: 1000
+  test_size: 1000
+
+# LLM #2 -- aspect-sentiment scorer (src/predict.py and experiments/)
+scoring:
+  model: gpt-6-luna
+  reasoning_effort: none
+  temperature: 0.0             # as deterministic as the API allows
+  max_completion_tokens: 2000
+  k: 4                         # number of few-shot exemplars

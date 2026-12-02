@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Raw scratch data (the processed dataset IS committed: it is a deliverable)
+data/raw/*
+
+# Dry-run (mock) outputs - never committed
+results_mock/
+
+# LLM response cache (rebuilt on demand)
+results/cache/
+
+# Keep folder placeholders
+!**/.gitkeep
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+node_modules/
+.DS_Store
